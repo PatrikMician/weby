@@ -3,7 +3,7 @@ const DEFAULT_POSE = [120, 100, 150, 0, 180, 70];
 // Kleště (S0) – stejné hodnoty jako KLESTE_OTEVRENO / KLESTE_ZAVRENO ve firmwaru
 const KLESTE_OTEVRENO = 50;
 const KLESTE_ZAVRENO = 120;
-// Posuvník serva 2 (sklon kleští) je obrácený: poloha p pošle úhel 180 − p
+// Posuvník serva 2 (sklon kleští) je obrácený: ukazuje svoji polohu p, Arduinu pošle úhel 180 − p
 const INVERTED = { 2: true };
 const sliderToAngle = (i, v) => (INVERTED[i] ? 180 - Number(v) : Number(v));
 const angleToSlider = sliderToAngle;
@@ -138,7 +138,7 @@ for (let i = 1; i <= 5; i++) {
     slider.addEventListener('input', (e) => {
       stopDance();
       const angle = sliderToAngle(i, e.target.value);
-      valSpan.innerText = angle;
+      valSpan.innerText = e.target.value;
       window.armState[i] = angle;
       // při tažení posíláme nejvýš ~15× za sekundu, ať se nezahltí sériová linka
       const now = Date.now();
@@ -178,7 +178,7 @@ function syncSliders() {
     const slider = document.getElementById(`servo${i}`);
     const valSpan = document.getElementById(`val-${i}`);
     if (slider) slider.value = angleToSlider(i, window.armState[i]);
-    if (valSpan) valSpan.innerText = window.armState[i];
+    if (valSpan) valSpan.innerText = angleToSlider(i, window.armState[i]);
   }
 }
 
