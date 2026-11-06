@@ -1,5 +1,12 @@
 // Aktuální úhly serv S0–S5 pro 3D simulaci (sim.js), výchozí pozice z firmwaru
-const DEFAULT_POSE = [130, 100, 150, 0, 180, 70];
+const DEFAULT_POSE = [120, 100, 150, 0, 180, 70];
+// Kleště (S0) – stejné hodnoty jako KLESTE_OTEVRENO / KLESTE_ZAVRENO ve firmwaru
+const KLESTE_OTEVRENO = 50;
+const KLESTE_ZAVRENO = 120;
+// Posuvník serva 2 (sklon kleští) je obrácený: poloha p pošle úhel 180 − p
+const INVERTED = { 2: true };
+const sliderToAngle = (i, v) => (INVERTED[i] ? 180 - Number(v) : Number(v));
+const angleToSlider = sliderToAngle;
 window.armState = [...DEFAULT_POSE];
 
 let port = null;
@@ -130,19 +137,20 @@ for (let i = 1; i <= 5; i++) {
   if (slider) {
     slider.addEventListener('input', (e) => {
       stopDance();
-      valSpan.innerText = e.target.value;
-      window.armState[i] = Number(e.target.value);
+      const angle = sliderToAngle(i, e.target.value);
+      valSpan.innerText = angle;
+      window.armState[i] = angle;
       // při tažení posíláme nejvýš ~15× za sekundu, ať se nezahltí sériová linka
       const now = Date.now();
       if (!lastSent[i] || now - lastSent[i] >= 60) {
         lastSent[i] = now;
-        sendServoCommand(i, e.target.value);
+        sendServoCommand(i, angle);
       }
     });
     // po puštění posuvníku se vždy pošle přesná koncová hodnota
     slider.addEventListener('change', (e) => {
       lastSent[i] = Date.now();
-      sendServoCommand(i, e.target.value);
+      sendServoCommand(i, sliderToAngle(i, e.target.value));
     });
   }
 }
@@ -153,14 +161,14 @@ const btnClose = document.getElementById('btn-close');
 if (btnOpen) {
   btnOpen.addEventListener('click', () => {
     stopDance();
-    sendServoCommand(0, 60);
+    sendServoCommand(0, KLESTE_OTEVRENO);
   });
 }
 
 if (btnClose) {
   btnClose.addEventListener('click', () => {
     stopDance();
-    sendServoCommand(0, 100);
+    sendServoCommand(0, KLESTE_ZAVRENO);
   });
 }
 
@@ -169,7 +177,7 @@ function syncSliders() {
   for (let i = 1; i <= 5; i++) {
     const slider = document.getElementById(`servo${i}`);
     const valSpan = document.getElementById(`val-${i}`);
-    if (slider) slider.value = window.armState[i];
+    if (slider) slider.value = angleToSlider(i, window.armState[i]);
     if (valSpan) valSpan.innerText = window.armState[i];
   }
 }

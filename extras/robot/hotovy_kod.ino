@@ -23,6 +23,10 @@ const int ADDR_POS0 = 0;
 const int ADDR_POS4 = 1;
 const int ADDR_POS5 = 2;
 
+// Kleště (Servo 0) – stejné hodnoty pro joystick, web i výchozí pozici
+const int KLESTE_ZAVRENO = 120;
+const int KLESTE_OTEVRENO = 50;
+
 int pos0, pos1, pos2, pos3, pos4, pos5;
 int oldPos1 = -1, oldPos2 = -1, oldPos3 = -1, oldPos4 = -1, oldPos5 = -1;
 
@@ -121,7 +125,7 @@ void savePositions() {
 }
 
 void loadPositions() {
-  pos0 = 130; // Kleště zavřené
+  pos0 = KLESTE_ZAVRENO;
   pos1 = 100; // Natočení X
   pos2 = 150; // Natočení Y
   pos3 = 0;   // Předloktí
@@ -280,10 +284,10 @@ void handleButtons() {
     if (millis() - lastBtn1Time > debounceDelay) {
       clesteZavreny = !clesteZavreny;
       if (clesteZavreny) {
-        pos0 = 120; // Hodnota pro ZAVŘENO
+        pos0 = KLESTE_ZAVRENO;
         Serial.println("Kleste: ZAVRENO");
       } else {
-        pos0 = 50;  // Hodnota pro OTEVŘENO
+        pos0 = KLESTE_OTEVRENO;
         Serial.println("Kleste: OTEVRENO");
       }
       zobrazStavKlesti(clesteZavreny);
@@ -314,7 +318,7 @@ void handleSerial() {
   
   if (input == "p" || input == "P") { savePositions(); return; }
   if (input == "r" || input == "R") {
-    pos0 = 130; pos1 = 100; pos2 = 150; pos3 = 0; pos4 = 180; pos5 = 70;
+    pos0 = KLESTE_ZAVRENO; pos1 = 100; pos2 = 150; pos3 = 0; pos4 = 180; pos5 = 70;
     rezimNatoceniKlesti = false;
     clesteZavreny = true;
     applyAllServos();
@@ -330,7 +334,11 @@ void handleSerial() {
     
     if (servoNum >= 0 && servoNum <= 5 && value >= 0 && value <= 180) {
       switch (servoNum) {
-        case 0: pos0 = value; break;
+        case 0:
+          pos0 = value;
+          clesteZavreny = (value >= 90);
+          zobrazStavKlesti(clesteZavreny);
+          break;
         case 1: pos1 = value; break;
         case 2: pos2 = value; break;
         case 3: pos3 = value; break;

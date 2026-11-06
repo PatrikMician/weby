@@ -241,7 +241,7 @@
           <tr><th>Servo</th><th>Funkce</th><th>Výchozí pozice</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>S0</strong></td><td>Kleště (joystick: zavřeno 120°, otevřeno 50°)</td><td>130°</td></tr>
+          <tr><td><strong>S0</strong></td><td>Kleště (joystick i web: zavřeno 120°, otevřeno 50°)</td><td>120°</td></tr>
           <tr><td><strong>S1</strong></td><td>Natočení kleští</td><td>100°</td></tr>
           <tr><td><strong>S2</strong></td><td>Sklon kleští</td><td>150°</td></tr>
           <tr><td><strong>S3</strong></td><td>Předloktí</td><td>0°</td></tr>
@@ -328,6 +328,10 @@ const int PIN_JOY2_SW = 4;
 const int ADDR_POS0 = 0;
 const int ADDR_POS4 = 1;
 const int ADDR_POS5 = 2;
+
+// Kleště (Servo 0) – stejné hodnoty pro joystick, web i výchozí pozici
+const int KLESTE_ZAVRENO = 120;
+const int KLESTE_OTEVRENO = 50;
 
 int pos0, pos1, pos2, pos3, pos4, pos5;
 int oldPos1 = -1, oldPos2 = -1, oldPos3 = -1, oldPos4 = -1, oldPos5 = -1;
@@ -427,7 +431,7 @@ void savePositions() {
 }
 
 void loadPositions() {
-  pos0 = 130; // Kleště zavřené
+  pos0 = KLESTE_ZAVRENO;
   pos1 = 100; // Natočení X
   pos2 = 150; // Natočení Y
   pos3 = 0;   // Předloktí
@@ -586,10 +590,10 @@ void handleButtons() {
     if (millis() - lastBtn1Time > debounceDelay) {
       clesteZavreny = !clesteZavreny;
       if (clesteZavreny) {
-        pos0 = 120; // Hodnota pro ZAVŘENO
+        pos0 = KLESTE_ZAVRENO;
         Serial.println("Kleste: ZAVRENO");
       } else {
-        pos0 = 50;  // Hodnota pro OTEVŘENO
+        pos0 = KLESTE_OTEVRENO;
         Serial.println("Kleste: OTEVRENO");
       }
       zobrazStavKlesti(clesteZavreny);
@@ -620,7 +624,7 @@ void handleSerial() {
   
   if (input == "p" || input == "P") { savePositions(); return; }
   if (input == "r" || input == "R") {
-    pos0 = 130; pos1 = 100; pos2 = 150; pos3 = 0; pos4 = 180; pos5 = 70;
+    pos0 = KLESTE_ZAVRENO; pos1 = 100; pos2 = 150; pos3 = 0; pos4 = 180; pos5 = 70;
     rezimNatoceniKlesti = false;
     clesteZavreny = true;
     applyAllServos();
@@ -636,7 +640,11 @@ void handleSerial() {
     
     if (servoNum >= 0 && servoNum <= 5 && value >= 0 && value <= 180) {
       switch (servoNum) {
-        case 0: pos0 = value; break;
+        case 0:
+          pos0 = value;
+          clesteZavreny = (value &gt;= 90);
+          zobrazStavKlesti(clesteZavreny);
+          break;
         case 1: pos1 = value; break;
         case 2: pos2 = value; break;
         case 3: pos3 = value; break;
@@ -682,7 +690,7 @@ void handleSerial() {
 
         <div class="servo-control">
           <label>Servo 2 (Sklon kleští): <span id="val-2">150</span>°</label>
-          <input type="range" id="servo2" min="50" max="150" value="150">
+          <input type="range" id="servo2" min="30" max="130" value="30">
         </div>
 
         <div class="servo-control">
@@ -712,7 +720,7 @@ void handleSerial() {
 
   </div>
 
-  <script src="script.js?v=3"></script>
-  <script type="module" src="sim.js?v=7"></script>
+  <script src="script.js?v=4"></script>
+  <script type="module" src="sim.js?v=8"></script>
 </body>
 </html>
