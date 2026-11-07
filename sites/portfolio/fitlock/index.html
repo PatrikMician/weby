@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitLock</title>
+<meta name="description" content="Android appka, která ti zamkne mobil, když jsi moc dlouho na sociálních sítích. Odemkneš ho kliky nebo dřepy.">
+<style>
+  :root { --bg:#121212; --card:#1e1e1e; --text:#f2f2f2; --muted:#9a9a9a; --accent:#ff7a1a; --warn:#ffb4a0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:44px; margin:0 0 4px; letter-spacing:-.02em; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 28px; }
+  .dl { display:block; text-align:center; background:var(--accent); color:#1a0e05; font-weight:700; font-size:18px;
+        padding:16px; border-radius:999px; text-decoration:none; }
+  .dl small { display:block; font-weight:500; font-size:13px; opacity:.75; }
+  h2 { font-size:20px; margin:36px 0 12px; }
+  .card { background:var(--card); border-radius:16px; padding:16px 18px; margin-bottom:10px; }
+  ol, ul { padding-left:22px; margin:0; }
+  li { margin:6px 0; }
+  .muted { color:var(--muted); }
+  .warn { color:var(--warn); }
+  code { background:#2a2a2a; padding:1px 6px; border-radius:6px; font-size:14px; word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fit<span>Lock</span></h1>
+  <p class="lead">Mobil se zamkne, když jsi moc dlouho na sociálních sítích. Odemkneš ho jen kliky nebo dřepy – počítá je kamera.</p>
+
+  <a class="dl" href="FitLock-0.2.0.apk" download>Stáhnout pro Android<small>FitLock 0.2.0 · APK · 56 MB</small></a>
+
+  <h2>Jak to funguje</h2>
+  <div class="card"><ul>
+    <li>Na sociálních sítích máš <b>2 hodiny</b>. Pak se mobil zamkne – jde jen volat a psát SMS.</li>
+    <li>Zacvičíš si → máš <b>+3 hodiny</b>. Necvičíš → po 3 hodinách se odemkne sám a máš 2 hodiny.</li>
+    <li>Na začátku <b>10 kliků</b> (nebo 20 dřepů), každé 3 dny o 5 víc. Bez časového limitu, můžeš si dát pauzu.</li>
+    <li>10 a 5 minut před zámkem přijde upozornění, pak 3minutový odpočet. Zacvičit si můžeš i předem.</li>
+    <li><b>Emergency</b> tlačítko jednou denně odemkne na 15 minut. <b>2 sick days</b> týdně bez hlídání.</li>
+    <li>Odinstalovat jde jen po <b>100 klicích</b> (nebo 50 klicích + 100 dřepech) do 15 minut.</li>
+  </ul></div>
+
+  <h2>Instalace</h2>
+  <div class="card"><ol>
+    <li>Stáhni APK a otevři ho. Když se mobil zeptá, povol instalaci z prohlížeče.</li>
+    <li>Otevři FitLock a v sekci <b>Nastavení</b> projdi kroky shora dolů.</li>
+    <li>Poslední krok je <b>Usnadnění přístupu → FitLock → zapnout</b>. Je přepínač šedý („Omezené nastavení“)?
+      Otevři Informace o aplikaci → ⋮ vpravo nahoře → <b>Povolit omezená nastavení</b> a krok zopakuj.</li>
+  </ol></div>
+  <p class="muted">Až budou všechny kroky hotové, FitLock bez cvičení nepůjde odinstalovat ani vypnout. Všechno běží jen v mobilu, nic se nikam neposílá.</p>
+  <p class="muted">Jen Android 10 a novější (ARM). Na iPhonu to nejde – iOS takové zamykání nedovolí.</p>
+</main>
+</body>
+</html>
