@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokopej</title>
+<meta name="description" content="Android appka na úkoly, kalendář a poznámky, která tě upozorňuje tak dlouho, dokud úkol neuděláš.">
+<style>
+  :root { --bg:#121212; --card:#1e1e1e; --text:#f2f2f2; --muted:#9a9a9a; --accent:#e8590c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:44px; margin:0 0 4px; letter-spacing:-.02em; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 28px; }
+  .dl { display:block; text-align:center; background:var(--accent); color:#fff; font-weight:700; font-size:18px;
+        padding:16px; border-radius:999px; text-decoration:none; }
+  .dl small { display:block; font-weight:500; font-size:13px; opacity:.8; }
+  h2 { font-size:20px; margin:36px 0 12px; }
+  .card { background:var(--card); border-radius:16px; padding:16px 18px; margin-bottom:10px; }
+  ol, ul { padding-left:22px; margin:0; }
+  li { margin:6px 0; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Doko<span>pej</span></h1>
+  <p class="lead">Úkoly, kalendář a poznámky pro líné a zapomnětlivé. Připomíná ti to tak dlouho, dokud to neuděláš.</p>
+
+  <a class="dl" href="Dokopej-0.1.0.apk" download>Stáhnout pro Android<small>Dokopej 0.1.0 · APK · 18 MB</small></a>
+
+  <h2>Co umí</h2>
+  <div class="card"><ul>
+    <li><b>Úkoly</b> rozdělené na Po termínu, Dnes, Zítra, Později. Rychle přidáš třeba „vynést koš zítra v 18“.</li>
+    <li><b>Kalendář</b> po měsících, včetně opakovaných úkolů (denně, pracovní dny, týdně, měsíčně, ročně).</li>
+    <li><b>Poznámky</b> s hledáním.</li>
+    <li>U každého úkolu nastavíš <b>kdy</b> upozornit (v čas i předem), <b>kolikrát</b> připomínat po termínu
+      (každých 5–120 minut, dokud to neodškrtneš) a <b>jak</b> – obyčejné upozornění, nebo budík přes celou obrazovku.</li>
+    <li>Budík zvoní dokola i na zamčeném mobilu. Vypneš ho jen tlačítkem Hotovo nebo Odložit.</li>
+  </ul></div>
+
+  <h2>Instalace</h2>
+  <div class="card"><ol>
+    <li>Stáhni APK a otevři ho. Když se mobil zeptá, povol instalaci z prohlížeče.</li>
+    <li>Otevři Dokopej a povol upozornění.</li>
+    <li>V <b>Nastavení</b> appky povol vše v sekci Oprávnění (hlavně budík přes celou obrazovku a úsporu baterie)
+      a vyzkoušej tlačítko <b>Zkusit budík</b>.</li>
+    <li>Na Xiaomi, Huawei nebo Samsungu zapni v nastavení appky ještě <b>Automatické spuštění</b>, jinak systém upozornění zabíjí.</li>
+  </ol></div>
+  <p class="muted">Všechno je uložené jen v mobilu, nic se nikam neposílá. Zálohu si můžeš vyexportovat v Nastavení.</p>
+  <p class="muted">Android 10 a novější. Na iPhonu to nejde.</p>
+</main>
+</body>
+</html>
